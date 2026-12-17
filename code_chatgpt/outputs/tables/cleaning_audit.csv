@@ -1,0 +1,10 @@
+Column,Original_nonmissing,Recovered_text_values,Unparseable_values,Physiologically_invalid,Zero_as_missing,Final_missing
+Pregnancies,776,43,25,0,0,25
+Glucose,761,66,19,5,0,39
+BloodPressure,759,76,4,42,0,63
+SkinThickness,776,0,0,230,0,230
+Insulin,729,16,0,369,0,416
+BMI,776,85,21,10,0,31
+DiabetesPedigree,776,119,0,0,0,0
+Age,776,0,0,2,0,2
+Outcome,776,326,0,0,0,0

@@ -1,0 +1,409 @@
+
+DIABETES SCREENING PIPELINE
+=================================================================
+
+A. DATA CLEANING
+=================================================================
+          Column  Original_nonmissing  Recovered_text_values  Unparseable_values  Physiologically_invalid  Zero_as_missing  Final_missing
+     Pregnancies                  776                     43                  25                        0                0             25
+         Glucose                  761                     66                  19                        5                0             39
+   BloodPressure                  759                     76                   4                       42                0             63
+   SkinThickness                  776                      0                   0                      230                0            230
+         Insulin                  729                     16                   0                      369                0            416
+             BMI                  776                     85                  21                       10                0             31
+DiabetesPedigree                  776                    119                   0                        0                0              0
+             Age                  776                      0                   0                        2                0              2
+         Outcome                  776                    326                   0                        0                0              0
+
+Cleaning summary
+Original patients: 776
+Retained patients: 776
+Unrecoverable outcomes: 0
+Missing predictors: 806
+Saved outputs/cleaned.csv
+
+B. EXPLORATORY ANALYSIS
+
+=================================================================
+STRATIFIED 90/10
+=================================================================
+
+Seed: 42
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8021
+    RF | knn    | CV ROC-AUC=0.8004
+    RF | median | CV ROC-AUC=0.8486
+    RF | knn    | CV ROC-AUC=0.8324
+    RF | median | CV ROC-AUC=0.8318
+    RF | knn    | CV ROC-AUC=0.8308
+    Imputer: median; threshold: 0.3611
+    Test sensitivity: 0.926; specificity: 0.647; ROC-AUC: 0.845
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.7663
+    XGB | knn    | CV ROC-AUC=0.8062
+    XGB | median | CV ROC-AUC=0.8494
+    XGB | knn    | CV ROC-AUC=0.8247
+    XGB | median | CV ROC-AUC=0.8148
+    XGB | knn    | CV ROC-AUC=0.8086
+    Imputer: median; threshold: 0.3025
+    Test sensitivity: 0.963; specificity: 0.275; ROC-AUC: 0.803
+
+Seed: 123
+
+  Training RF
+    RF | median | CV ROC-AUC=0.7844
+    RF | knn    | CV ROC-AUC=0.7729
+    RF | median | CV ROC-AUC=0.8328
+    RF | knn    | CV ROC-AUC=0.8321
+    RF | median | CV ROC-AUC=0.8235
+    RF | knn    | CV ROC-AUC=0.8209
+    Imputer: median; threshold: 0.3560
+    Test sensitivity: 0.889; specificity: 0.745; ROC-AUC: 0.858
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.7930
+    XGB | knn    | CV ROC-AUC=0.7793
+    XGB | median | CV ROC-AUC=0.8284
+    XGB | knn    | CV ROC-AUC=0.8265
+    XGB | median | CV ROC-AUC=0.8074
+    XGB | knn    | CV ROC-AUC=0.8013
+    Imputer: median; threshold: 0.3163
+    Test sensitivity: 0.889; specificity: 0.686; ROC-AUC: 0.843
+
+Seed: 2025
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8454
+    RF | knn    | CV ROC-AUC=0.8356
+    RF | median | CV ROC-AUC=0.7930
+    RF | knn    | CV ROC-AUC=0.7893
+    RF | median | CV ROC-AUC=0.8363
+    RF | knn    | CV ROC-AUC=0.8404
+    Imputer: knn; threshold: 0.3297
+    Test sensitivity: 0.852; specificity: 0.549; ROC-AUC: 0.821
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8280
+    XGB | knn    | CV ROC-AUC=0.8289
+    XGB | median | CV ROC-AUC=0.7695
+    XGB | knn    | CV ROC-AUC=0.7671
+    XGB | median | CV ROC-AUC=0.8379
+    XGB | knn    | CV ROC-AUC=0.8317
+    Imputer: median; threshold: 0.2602
+    Test sensitivity: 0.963; specificity: 0.294; ROC-AUC: 0.829
+
+Seed: 2026
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8295
+    RF | knn    | CV ROC-AUC=0.8305
+    RF | median | CV ROC-AUC=0.7981
+    RF | knn    | CV ROC-AUC=0.7988
+    RF | median | CV ROC-AUC=0.8267
+    RF | knn    | CV ROC-AUC=0.8290
+    Imputer: knn; threshold: 0.3151
+    Test sensitivity: 0.926; specificity: 0.549; ROC-AUC: 0.813
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8175
+    XGB | knn    | CV ROC-AUC=0.8168
+    XGB | median | CV ROC-AUC=0.8055
+    XGB | knn    | CV ROC-AUC=0.7964
+    XGB | median | CV ROC-AUC=0.8108
+    XGB | knn    | CV ROC-AUC=0.8071
+    Imputer: median; threshold: 0.3394
+    Test sensitivity: 0.926; specificity: 0.667; ROC-AUC: 0.802
+
+Seed: 7
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8205
+    RF | knn    | CV ROC-AUC=0.8157
+    RF | median | CV ROC-AUC=0.8346
+    RF | knn    | CV ROC-AUC=0.8289
+    RF | median | CV ROC-AUC=0.8053
+    RF | knn    | CV ROC-AUC=0.8072
+    Imputer: knn; threshold: 0.3272
+    Test sensitivity: 0.852; specificity: 0.706; ROC-AUC: 0.871
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8038
+    XGB | knn    | CV ROC-AUC=0.7942
+    XGB | median | CV ROC-AUC=0.8207
+    XGB | knn    | CV ROC-AUC=0.8234
+    XGB | median | CV ROC-AUC=0.8136
+    XGB | knn    | CV ROC-AUC=0.7907
+    Imputer: median; threshold: 0.3354
+    Test sensitivity: 0.778; specificity: 0.843; ROC-AUC: 0.897
+
+=================================================================
+STRATIFIED 67/33
+=================================================================
+
+Seed: 42
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8239
+    RF | knn    | CV ROC-AUC=0.7975
+    RF | median | CV ROC-AUC=0.8469
+    RF | knn    | CV ROC-AUC=0.8581
+    RF | median | CV ROC-AUC=0.8414
+    RF | knn    | CV ROC-AUC=0.8411
+    Imputer: median; threshold: 0.3288
+    Test sensitivity: 0.778; specificity: 0.719; ROC-AUC: 0.810
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8159
+    XGB | knn    | CV ROC-AUC=0.8044
+    XGB | median | CV ROC-AUC=0.8033
+    XGB | knn    | CV ROC-AUC=0.8142
+    XGB | median | CV ROC-AUC=0.8247
+    XGB | knn    | CV ROC-AUC=0.8211
+    Imputer: median; threshold: 0.3272
+    Test sensitivity: 0.733; specificity: 0.760; ROC-AUC: 0.812
+
+Seed: 123
+
+  Training RF
+    RF | median | CV ROC-AUC=0.7623
+    RF | knn    | CV ROC-AUC=0.7872
+    RF | median | CV ROC-AUC=0.8308
+    RF | knn    | CV ROC-AUC=0.8055
+    RF | median | CV ROC-AUC=0.7947
+    RF | knn    | CV ROC-AUC=0.7705
+    Imputer: median; threshold: 0.3415
+    Test sensitivity: 0.911; specificity: 0.677; ROC-AUC: 0.858
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.7668
+    XGB | knn    | CV ROC-AUC=0.7734
+    XGB | median | CV ROC-AUC=0.8385
+    XGB | knn    | CV ROC-AUC=0.8140
+    XGB | median | CV ROC-AUC=0.7917
+    XGB | knn    | CV ROC-AUC=0.7748
+    Imputer: median; threshold: 0.3405
+    Test sensitivity: 0.822; specificity: 0.665; ROC-AUC: 0.810
+
+Seed: 2025
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8137
+    RF | knn    | CV ROC-AUC=0.8175
+    RF | median | CV ROC-AUC=0.8003
+    RF | knn    | CV ROC-AUC=0.7879
+    RF | median | CV ROC-AUC=0.8275
+    RF | knn    | CV ROC-AUC=0.8197
+    Imputer: median; threshold: 0.3637
+    Test sensitivity: 0.822; specificity: 0.683; ROC-AUC: 0.836
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.7905
+    XGB | knn    | CV ROC-AUC=0.7932
+    XGB | median | CV ROC-AUC=0.7883
+    XGB | knn    | CV ROC-AUC=0.7846
+    XGB | median | CV ROC-AUC=0.8308
+    XGB | knn    | CV ROC-AUC=0.8153
+    Imputer: median; threshold: 0.3070
+    Test sensitivity: 0.944; specificity: 0.383; ROC-AUC: 0.814
+
+Seed: 2026
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8222
+    RF | knn    | CV ROC-AUC=0.8374
+    RF | median | CV ROC-AUC=0.8338
+    RF | knn    | CV ROC-AUC=0.8219
+    RF | median | CV ROC-AUC=0.8563
+    RF | knn    | CV ROC-AUC=0.8540
+    Imputer: median; threshold: 0.3458
+    Test sensitivity: 0.822; specificity: 0.641; ROC-AUC: 0.808
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8253
+    XGB | knn    | CV ROC-AUC=0.8265
+    XGB | median | CV ROC-AUC=0.8368site-packages\sklearn\ensemble\_forest.py:860: UserWarning: class_weight presets "balanced" or "balanced_subsample" are not recommended for warm_start if the fitted data differs from the full dataset. In order to use "balanced" weights, use compute_class_weight ("balanced", classes, y). In place of y you can use a large enough sample of the full training set target to properly estimate the class frequency distributions. Pass the resulting weights as the class_weight parameter.
+  warn(
+site-packages\sklearn\ensemble\_forest.py:860: UserWarning: class_weight presets "balanced" or "balanced_subsample" are not recommended for warm_start if the fitted data differs from the full dataset. In order to use "balanced" weights, use compute_class_weight ("balanced", classes, y). In place of y you can use a large enough sample of the full training set target to properly estimate the class frequency distributions. Pass the resulting weights as the class_weight parameter.
+  warn(
+site-packages\sklearn\ensemble\_forest.py:860: UserWarning: class_weight presets "balanced" or "balanced_subsample" are not recommended for warm_start if the fitted data differs from the full dataset. In order to use "balanced" weights, use compute_class_weight ("balanced", classes, y). In place of y you can use a large enough sample of the full training set target to properly estimate the class frequency distributions. Pass the resulting weights as the class_weight parameter.
+  warn(
+site-packages\sklearn\ensemble\_forest.py:860: UserWarning: class_weight presets "balanced" or "balanced_subsample" are not recommended for warm_start if the fitted data differs from the full dataset. In order to use "balanced" weights, use compute_class_weight ("balanced", classes, y). In place of y you can use a large enough sample of the full training set target to properly estimate the class frequency distributions. Pass the resulting weights as the class_weight parameter.
+  warn(
+site-packages\sklearn\ensemble\_forest.py:860: UserWarning: class_weight presets "balanced" or "balanced_subsample" are not recommended for warm_start if the fitted data differs from the full dataset. In order to use "balanced" weights, use compute_class_weight ("balanced", classes, y). In place of y you can use a large enough sample of the full training set target to properly estimate the class frequency distributions. Pass the resulting weights as the class_weight parameter.
+  warn(
+site-packages\sklearn\ensemble\_forest.py:860: UserWarning: class_weight presets "balanced" or "balanced_subsample" are not recommended for warm_start if the fitted data differs from the full dataset. In order to use "balanced" weights, use compute_class_weight ("balanced", classes, y). In place of y you can use a large enough sample of the full training set target to properly estimate the class frequency distributions. Pass the resulting weights as the class_weight parameter.
+  warn(
+
+    XGB | knn    | CV ROC-AUC=0.8287
+    XGB | median | CV ROC-AUC=0.8489
+    XGB | knn    | CV ROC-AUC=0.8441
+    Imputer: median; threshold: 0.3312
+    Test sensitivity: 0.778; specificity: 0.701; ROC-AUC: 0.798
+
+Seed: 7
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8379
+    RF | knn    | CV ROC-AUC=0.8278
+    RF | median | CV ROC-AUC=0.8067
+    RF | knn    | CV ROC-AUC=0.8130
+    RF | median | CV ROC-AUC=0.8143
+    RF | knn    | CV ROC-AUC=0.8064
+    Imputer: median; threshold: 0.3479
+    Test sensitivity: 0.800; specificity: 0.701; ROC-AUC: 0.840
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8322
+    XGB | knn    | CV ROC-AUC=0.8256
+    XGB | median | CV ROC-AUC=0.8179
+    XGB | knn    | CV ROC-AUC=0.8013
+    XGB | median | CV ROC-AUC=0.8099
+    XGB | knn    | CV ROC-AUC=0.8103
+    Imputer: knn; threshold: 0.2656
+    Test sensitivity: 1.000; specificity: 0.000; ROC-AUC: 0.816
+
+=================================================================
+STRATIFIED 50/50
+=================================================================
+
+Seed: 42
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8039
+    RF | knn    | CV ROC-AUC=0.7990
+    RF | median | CV ROC-AUC=0.8200
+    RF | knn    | CV ROC-AUC=0.8429
+    RF | median | CV ROC-AUC=0.7997
+    RF | knn    | CV ROC-AUC=0.8008
+    Imputer: knn; threshold: 0.2756
+    Test sensitivity: 0.859; specificity: 0.617; ROC-AUC: 0.812
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.7864
+    XGB | knn    | CV ROC-AUC=0.7892
+    XGB | median | CV ROC-AUC=0.8443
+    XGB | knn    | CV ROC-AUC=0.8477
+    XGB | median | CV ROC-AUC=0.7930
+    XGB | knn    | CV ROC-AUC=0.7796
+    Imputer: median; threshold: 0.3399
+    Test sensitivity: 0.733; specificity: 0.688; ROC-AUC: 0.793
+
+Seed: 123
+
+  Training RF
+    RF | median | CV ROC-AUC=0.7764
+    RF | knn    | CV ROC-AUC=0.7927
+    RF | median | CV ROC-AUC=0.7892
+    RF | knn    | CV ROC-AUC=0.7892
+    RF | median | CV ROC-AUC=0.7795
+    RF | knn    | CV ROC-AUC=0.7803
+    Imputer: knn; threshold: 0.3191
+    Test sensitivity: 0.867; specificity: 0.648; ROC-AUC: 0.841
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.7626
+    XGB | knn    | CV ROC-AUC=0.7740
+    XGB | median | CV ROC-AUC=0.7646
+    XGB | knn    | CV ROC-AUC=0.7582
+    XGB | median | CV ROC-AUC=0.7694
+    XGB | knn    | CV ROC-AUC=0.7513
+    Imputer: median; threshold: 0.3198
+    Test sensitivity: 0.874; specificity: 0.407; ROC-AUC: 0.760
+
+Seed: 2025
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8347
+    RF | knn    | CV ROC-AUC=0.8333
+    RF | median | CV ROC-AUC=0.8266
+    RF | knn    | CV ROC-AUC=0.8109
+    RF | median | CV ROC-AUC=0.7993
+    RF | knn    | CV ROC-AUC=0.7998
+    Imputer: knn; threshold: 0.3571
+    Test sensitivity: 0.807; specificity: 0.715; ROC-AUC: 0.813
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8409
+    XGB | knn    | CV ROC-AUC=0.8298
+    XGB | median | CV ROC-AUC=0.8070
+    XGB | knn    | CV ROC-AUC=0.7878
+    XGB | median | CV ROC-AUC=0.7872
+    XGB | knn    | CV ROC-AUC=0.7761
+    Imputer: median; threshold: 0.3300
+    Test sensitivity: 0.822; specificity: 0.684; ROC-AUC: 0.828
+
+Seed: 2026
+
+  Training RF
+    RF | median | CV ROC-AUC=0.8248
+    RF | knn    | CV ROC-AUC=0.8331
+    RF | median | CV ROC-AUC=0.7631
+    RF | knn    | CV ROC-AUC=0.7512
+    RF | median | CV ROC-AUC=0.8529
+    RF | knn    | CV ROC-AUC=0.8489
+    Imputer: median; threshold: 0.3042
+    Test sensitivity: 0.882; specificity: 0.571; ROC-AUC: 0.816
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8239
+    XGB | knn    | CV ROC-AUC=0.8323
+    XGB | median | CV ROC-AUC=0.7446
+    XGB | knn    | CV ROC-AUC=0.7417
+    XGB | median | CV ROC-AUC=0.8443
+    XGB | knn    | CV ROC-AUC=0.8380
+    Imputer: median; threshold: 0.3022
+    Test sensitivity: 0.772; specificity: 0.647; ROC-AUC: 0.794
+
+Seed: 7
+
+  Training RF
+    RF | median | CV ROC-AUC=0.7887
+    RF | knn    | CV ROC-AUC=0.7887
+    RF | median | CV ROC-AUC=0.7881
+    RF | knn    | CV ROC-AUC=0.7737
+    RF | median | CV ROC-AUC=0.8080
+    RF | knn    | CV ROC-AUC=0.7945
+    Imputer: median; threshold: 0.3600
+    Test sensitivity: 0.824; specificity: 0.659; ROC-AUC: 0.830
+
+  Training XGB
+    XGB | median | CV ROC-AUC=0.8199
+    XGB | knn    | CV ROC-AUC=0.8128
+    XGB | median | CV ROC-AUC=0.7907
+    XGB | knn    | CV ROC-AUC=0.7414
+    XGB | median | CV ROC-AUC=0.7958
+    XGB | knn    | CV ROC-AUC=0.7975
+    Imputer: knn; threshold: 0.3262
+    Test sensitivity: 0.809; specificity: 0.714; ROC-AUC: 0.840
+
+REPEATED SPLIT RESULTS: MEAN AND STANDARD DEVIATION
+=================================================================
+ Train_Percentage  Test_Percentage Model  Sensitivity_mean  Sensitivity_std  Specificity_mean  Specificity_std  Precision_mean  Precision_std  NPV_mean  NPV_std  ROC_AUC_mean  ROC_AUC_std  Average_Precision_mean  Average_Precision_std  Brier_Score_mean  Brier_Score_std
+               50               50    RF            0.8478           0.0312            0.6421           0.0532          0.5613         0.0285    0.8881   0.0134        0.8225       0.0127                  0.6890                 0.0366            0.1641           0.0066
+               50               50   XGB            0.8021           0.0531            0.6280           0.1258          0.5447         0.0631    0.8558   0.0213        0.8032       0.0316                  0.6685                 0.0565            0.1827           0.0236
+               67               33    RF            0.8267           0.0507            0.6838           0.0292          0.5853         0.0200    0.8809   0.0305        0.8303       0.0212                  0.7027                 0.0462            0.1617           0.0106
+               67               33   XGB            0.8556           0.1128            0.5018           0.3158          0.5155         0.1121    0.6993   0.3923        0.8100       0.0070                  0.6815                 0.0336            0.1935           0.0157
+               90               10    RF            0.8889           0.0370            0.6392           0.0894          0.5712         0.0610    0.9156   0.0277        0.8415       0.0247                  0.7577                 0.0495            0.1557           0.0134
+               90               10   XGB            0.9037           0.0768            0.5529           0.2547          0.5503         0.1330    0.9228   0.0267        0.8349       0.0386                  0.7190                 0.0825            0.1779           0.0337
+
+G. GENERATING DIAGNOSTIC FIGURES
+
+H. CLINIC SCREENING ASSESSMENT
+=================================================================
+Model  Mean_Sensitivity  Sensitivity_SD  Seeds_meeting_85_percent  Mean_Specificity  Mean_ROC_AUC  Mean_AP  Mean_Brier
+   RF            0.8889          0.0370                         5            0.6392        0.8415   0.7577      0.1557
+  XGB            0.9037          0.0768                         4            0.5529        0.8349   0.7190      0.1779
+
+SCREENING CANDIDATE: RF
+Reason: It meets the predefined mean sensitivity requirement and achieves at least 85% sensitivity in at least 4 of 5 independent random splits. Specificity, ROC-AUC and Brier score provide additional comparative evidence.
+
+This is a candidate for further validation, not a clinically approved model. Independent external validation, calibration, subgroup fairness and prospective clinical assessment are necessary.
+
+=================================================================
+PIPELINE COMPLETED
+=================================================================
+Cleaned data: outputs/cleaned.csv
+Figures: outputs/figures/
+Tables: outputs/tables/

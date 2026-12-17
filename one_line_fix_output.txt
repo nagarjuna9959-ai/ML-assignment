@@ -1,0 +1,2 @@
+as ChatGPT wrote it    rounds: median 14, fewest 2 | runs meeting 85% sensitivity: 7 of 15 | flag everyone: 1 | mean specificity 0.561 | mean Brier 0.185 | mean ROC-AUC 0.816
+two names swapped      rounds: median 61, fewest 16 | runs meeting 85% sensitivity: 11 of 15 | flag everyone: 0 | mean specificity 0.619 | mean Brier 0.162 | mean ROC-AUC 0.828

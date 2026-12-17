@@ -1,0 +1,139 @@
+Loaded 776 data rows x 9 columns from ..\dataset\MLNN_assignment_data_2026A.xlsx
+
+=== A. CLEANING: cell counts per column (before row removal) ===
+        column  numeric_cells  text_cells  recovered_from_text  missing_markers  missing_codes_-999  unreadable_text  impossible_to_missing  of_which_zero  missing_after
+   pregnancies            708          68                   43               25                   0                0                      0              0             25
+       glucose            676         100                   66               34                   0                0                      5              5             39
+blood_pressure            679          97                   67               21                   9                0                     33             33             63
+skin_thickness            776           0                    0                0                   0                0                    230            230            230
+       insulin            713          63                   16               47                   0                0                    369            369            416
+           bmi            670         106                   85               21                   0                0                     10             10             31
+           dpf            657         119                  119                0                   0                0                      0              0              0
+           age            776           0                    0                0                   0                0                      2              0              2
+       outcome            450         326                  326                0                   0                0                      0              0              0
+
+Values recovered from badly written text (examples):
+  pregnancies     '"2"'->2, '"9"'->9, '"7"'->7, '"3"'->3
+  glucose         '116 mg/dL'->116, '78 mg/dL'->78, '115 mg/dL'->115, '125 mg/dL'->125
+  blood_pressure  '74 mmHg'->74, '70 mmHg'->70, '84 mmHg'->84, '50 mmHg'->50
+  insulin         'zero'->0
+  bmi             '28.1 kg/m2'->28.1, '43,1'->43.1, '35,3'->35.3, '39.3 kg/m2'->39.3
+  dpf             '"0.627"'->0.627, '0,351'->0.351, '0,232'->0.232, '"0.665"'->0.665
+
+Row-level changes:
+  dropped 0 rows with no readable outcome
+  dropped 8 exact duplicate rows (first copy kept)
+  dropped 0 rows with fewer than 4 of 8 inputs observed
+  kept 768 patients
+
+=== B. EXPLORATION FIGURES ===
+  saved outputs\fig01_ecdf_by_outcome.png  [readability OK]
+  saved outputs\fig02_missing_data.png  [readability OK]
+  saved outputs\fig03_class_balance.png  [readability OK]
+  saved outputs\fig04_correlation_heatmap.png  [1 issue(s)]
+
+=== C-F. MODELLING (3 splits x 5 seeds x 2 models; cut-off: 90% lower bound of OOF sensitivity >= 85%) ===
+  [90/10 seed 0] Random Forest imputer=median cut-off=0.269 (OOF sens 0.880) AUC=0.865 sens=0.889 spec=0.700 (18s)
+  [90/10 seed 0] XGBoost       imputer=knn    cut-off=0.242 (OOF sens 0.880) AUC=0.889 sens=0.889 spec=0.680 (5s)
+  [90/10 seed 1] Random Forest imputer=median cut-off=0.360 (OOF sens 0.880) AUC=0.751 sens=0.852 spec=0.560 (8s)
+  [90/10 seed 1] XGBoost       imputer=median cut-off=0.189 (OOF sens 0.880) AUC=0.771 sens=0.815 spec=0.580 (2s)
+  [90/10 seed 2] Random Forest imputer=median cut-off=0.360 (OOF sens 0.880) AUC=0.819 sens=0.926 spec=0.580 (9s)
+  [90/10 seed 2] XGBoost       imputer=median cut-off=0.251 (OOF sens 0.880) AUC=0.818 sens=0.815 spec=0.640 (3s)
+  [90/10 seed 3] Random Forest imputer=median cut-off=0.234 (OOF sens 0.880) AUC=0.870 sens=0.889 spec=0.580 (8s)
+  [90/10 seed 3] XGBoost       imputer=median cut-off=0.258 (OOF sens 0.880) AUC=0.869 sens=0.889 spec=0.580 (2s)
+  [90/10 seed 4] Random Forest imputer=median cut-off=0.295 (OOF sens 0.880) AUC=0.796 sens=0.926 spec=0.500 (9s)
+  [90/10 seed 4] XGBoost       imputer=median cut-off=0.233 (OOF sens 0.880) AUC=0.804 sens=0.926 spec=0.420 (2s)
+  [67/33 seed 0] Random Forest imputer=median cut-off=0.412 (OOF sens 0.888) AUC=0.810 sens=0.787 spec=0.667 (8s)
+  [67/33 seed 0] XGBoost       imputer=median cut-off=0.229 (OOF sens 0.888) AUC=0.815 sens=0.854 spec=0.648 (2s)
+  [67/33 seed 1] Random Forest imputer=median cut-off=0.354 (OOF sens 0.888) AUC=0.825 sens=0.888 spec=0.588 (8s)
+  [67/33 seed 1] XGBoost       imputer=median cut-off=0.218 (OOF sens 0.888) AUC=0.821 sens=0.876 spec=0.582 (2s)
+  [67/33 seed 2] Random Forest imputer=median cut-off=0.377 (OOF sens 0.888) AUC=0.796 sens=0.798 spec=0.624 (9s)
+  [67/33 seed 2] XGBoost       imputer=median cut-off=0.202 (OOF sens 0.888) AUC=0.822 sens=0.854 spec=0.624 (2s)
+  [67/33 seed 3] Random Forest imputer=median cut-off=0.382 (OOF sens 0.888) AUC=0.848 sens=0.876 spec=0.648 (9s)
+  [67/33 seed 3] XGBoost       imputer=median cut-off=0.218 (OOF sens 0.888) AUC=0.846 sens=0.899 spec=0.564 (2s)
+  [67/33 seed 4] Random Forest imputer=median cut-off=0.326 (OOF sens 0.888) AUC=0.812 sens=0.910 spec=0.497 (8s)
+  [67/33 seed 4] XGBoost       imputer=knn    cut-off=0.196 (OOF sens 0.888) AUC=0.828 sens=0.955 spec=0.442 (2s)
+  [50/50 seed 0] Random Forest imputer=median cut-off=0.326 (OOF sens 0.896) AUC=0.829 sens=0.851 spec=0.628 (9s)
+  [50/50 seed 0] XGBoost       imputer=median cut-off=0.181 (OOF sens 0.896) AUC=0.828 sens=0.866 spec=0.612 (2s)
+  [50/50 seed 1] Random Forest imputer=median cut-off=0.319 (OOF sens 0.896) AUC=0.803 sens=0.881 spec=0.544 (9s)
+  [50/50 seed 1] XGBoost       imputer=median cut-off=0.155 (OOF sens 0.896) AUC=0.804 sens=0.896 spec=0.532 (2s)
+  [50/50 seed 2] Random Forest imputer=median cut-off=0.367 (OOF sens 0.896) AUC=0.830 sens=0.910 spec=0.532 (9s)
+  [50/50 seed 2] XGBoost       imputer=median cut-off=0.167 (OOF sens 0.896) AUC=0.837 sens=0.925 spec=0.520 (2s)
+  [50/50 seed 3] Random Forest imputer=median cut-off=0.231 (OOF sens 0.896) AUC=0.849 sens=0.940 spec=0.492 (9s)
+  [50/50 seed 3] XGBoost       imputer=knn    cut-off=0.247 (OOF sens 0.896) AUC=0.843 sens=0.918 spec=0.500 (3s)
+  [50/50 seed 4] Random Forest imputer=median cut-off=0.373 (OOF sens 0.896) AUC=0.799 sens=0.888 spec=0.520 (8s)
+  [50/50 seed 4] XGBoost       imputer=median cut-off=0.223 (OOF sens 0.896) AUC=0.821 sens=0.903 spec=0.492 (2s)
+
+=== D/F. TEST-SET RESULTS: mean ± SD over seeds ===
+                       sensitivity    specificity      precision            npv        roc_auc  avg_precision          brier      threshold
+split model                                                                                                                                
+90/10 Random Forest  0.896 ± 0.031  0.584 ± 0.073  0.541 ± 0.045  0.913 ± 0.024  0.820 ± 0.050  0.715 ± 0.107  0.167 ± 0.026  0.304 ± 0.056
+      XGBoost        0.867 ± 0.050  0.580 ± 0.099  0.532 ± 0.050  0.891 ± 0.030  0.830 ± 0.048  0.744 ± 0.089  0.158 ± 0.026  0.234 ± 0.027
+67/33 Random Forest  0.852 ± 0.056  0.605 ± 0.067  0.540 ± 0.030  0.886 ± 0.031  0.818 ± 0.020  0.684 ± 0.048  0.172 ± 0.008  0.370 ± 0.032
+      XGBoost        0.888 ± 0.042  0.572 ± 0.080  0.531 ± 0.033  0.907 ± 0.025  0.826 ± 0.012  0.707 ± 0.044  0.160 ± 0.007  0.213 ± 0.013
+50/50 Random Forest  0.894 ± 0.034  0.543 ± 0.051  0.513 ± 0.022  0.907 ± 0.021  0.822 ± 0.021  0.687 ± 0.039  0.170 ± 0.013  0.323 ± 0.057
+      XGBoost        0.901 ± 0.023  0.531 ± 0.048  0.509 ± 0.022  0.910 ± 0.013  0.826 ± 0.015  0.711 ± 0.035  0.162 ± 0.009  0.195 ± 0.039
+
+Sensitivity rule (>= 85%) on unseen test patients (pooled = all test positives of the 5 seeds together, less noisy):
+                    runs_meeting_target  pooled_test_sensitivity
+split model                                                     
+90/10 Random Forest                 5/5                    0.896
+      XGBoost                       3/5                    0.867
+67/33 Random Forest                 3/5                    0.852
+      XGBoost                       5/5                    0.888
+50/50 Random Forest                 5/5                    0.894
+      XGBoost                       5/5                    0.901
+
+=== C. IMPUTATION: mean out-of-fold training AUC (inside CV) ===
+               cv_auc_median  cv_auc_knn knn_chosen
+model                                              
+Random Forest         0.8348      0.8271       0/15
+XGBoost               0.8342      0.8291       3/15
+  Largest mean gap 0.0077 AUC: noise-level, so the per-run choice is not meaningful in practice.
+
+=== OVER/UNDER-FITTING CHECK: mean AUC ===
+                     train_auc  oof_auc  test_auc  oof_minus_test
+split model                                                      
+90/10 Random Forest      0.924    0.833     0.820           0.013
+      XGBoost            0.902    0.835     0.830           0.005
+67/33 Random Forest      0.912    0.838     0.818           0.020
+      XGBoost            0.901    0.837     0.826           0.011
+50/50 Random Forest      0.922    0.833     0.822           0.011
+      XGBoost            0.924    0.834     0.826           0.008
+  Training AUC near 1 is expected for forests (they memorise their own rows).
+  The check that matters: OOF AUC close to test AUC (gap < ~0.03) means the
+  tuning did not over-fit the training folds; OOF AUC well below ~0.75
+  would suggest under-fitting.
+
+=== G. DIAGNOSTIC FIGURES (90/10 split, seed 0) ===
+  saved outputs\fig05_confusion_matrices.png  [readability OK]
+  saved outputs\fig06_roc_pr_curves.png  [readability OK]
+  saved outputs\fig07_sens_spec_vs_cutoff.png  [readability OK]
+  saved outputs\fig08_xgb_learning_curves.png  [readability OK]
+  saved outputs\fig09_rf_oob_error.png  [readability OK]
+  saved outputs\fig10_permutation_importance.png  [readability OK]
+  saved outputs\fig11_split_summary.png  [readability OK]
+  Note: figures 5-10 show ONE run (90/10, seed 0). Its test AUC: RF 0.865 vs mean 0.820; XGB 0.889 vs mean 0.830.
+  Treat them as an illustration; the tables above are the evidence.
+
+=== FIGURE READABILITY CHECK (16 cm wide, >= 8 pt, no overlap/clipping) ===
+  fig04_correlation_heatmap: 'Glucose' overlaps 'Blood pressure'
+
+=== H. RECOMMENDATION ===
+               target_met  pooled_sens  specificity  roc_auc  brier  cutoff_sd
+model                                                                         
+Random Forest       0.867        0.879        0.577    0.820   0.17      0.048
+XGBoost             0.867        0.893        0.561    0.828   0.16      0.026
+
+Paired differences over all runs (XGBoost − Random Forest):
+             xgb_minus_rf  corrected_se  margin  decisive        favours
+metric                                                                  
+specificity       -0.0162        0.0284    0.03     False  Random Forest
+roc_auc            0.0076        0.0086    0.02     False        XGBoost
+brier             -0.0096        0.0064    0.01     False        XGBoost
+
+I would give the clinic: XGBoost.
+Why: the two models are practically equivalent - no difference in specificity, ROC-AUC or Brier score exceeds both its practical margin and 2 corrected SEs, so either would do. Tie-break: its cut-off is more stable across resamples (mean SD 0.026 vs 0.048), which matters because the clinic will use one fixed cut-off, and its probabilities are better calibrated (Brier 0.160 vs 0.170).
+Caveats: test sensitivity on a 10 % split moves ~4 points per patient, so judge the rule on the pooled figure. Re-check the cut-off on local patients before use, and treat a positive result as a referral for HbA1c/OGTT, not a diagnosis.
+
+Total run time: 3.2 min. Outputs in code_claude\outputs

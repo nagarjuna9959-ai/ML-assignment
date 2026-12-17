@@ -1,0 +1,7 @@
+split,model,train_auc,oof_auc,test_auc,oof_minus_test
+90/10,Random Forest,0.924,0.833,0.82,0.013
+90/10,XGBoost,0.902,0.835,0.83,0.005
+67/33,Random Forest,0.912,0.838,0.818,0.02
+67/33,XGBoost,0.901,0.837,0.826,0.011
+50/50,Random Forest,0.922,0.833,0.822,0.011
+50/50,XGBoost,0.924,0.834,0.826,0.008

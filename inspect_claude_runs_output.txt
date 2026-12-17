@@ -1,0 +1,32 @@
+
+Settings chosen by the search over the 15 runs (median, or counts for categories)
+
+Random Forest
+  max_depth          5.0 x7, 3.0 x5, 8.0 x1, 12.0 x1, nan x1
+  min_samples_leaf   median 4  range 2 to 16
+  max_features       0.33 x6, 0.5 x5, sqrt x3, 0.8 x1
+  class_weight       balanced x8, balanced_subsample x4, None x3
+
+XGBoost
+  max_depth          2.0 x7, 6.0 x4, 3.0 x3, 4.0 x1
+  learning_rate      median 0.0311  range 0.0217 to 0.105
+  subsample          median 0.824  range 0.747 to 0.981
+  colsample_bytree   median 0.75  range 0.502 to 0.969
+  min_child_weight   median 2  range 1 to 5
+  reg_lambda         median 3.21  range 0.101 to 9.49
+  gamma              median 2  range 0.5 to 2
+  n_estimators       median 143  range 30 to 323
+
+Median inputs by outcome and prediction, over all test sets (a patient can appear more than once)
+
+Random Forest: sensitivity over all test patients 0.879
+  diabetic, caught   n=1099  Glucose 146.0  BMI 34.5  Age 36.0
+  diabetic, missed   n= 151  Glucose 107.0  BMI 32.9  Age 25.0
+  healthy, cleared   n=1324  Glucose 99.0  BMI 27.5  Age 24.0
+  healthy, sent on   n=1001  Glucose 127.0  BMI 33.2  Age 34.0
+
+XGBoost: sensitivity over all test patients 0.893
+  diabetic, caught   n=1116  Glucose 145.0  BMI 34.5  Age 36.0
+  diabetic, missed   n= 134  Glucose 102.0  BMI 32.9  Age 25.0
+  healthy, cleared   n=1281  Glucose 99.0  BMI 27.2  Age 24.0
+  healthy, sent on   n=1044  Glucose 126.0  BMI 33.2  Age 34.0
